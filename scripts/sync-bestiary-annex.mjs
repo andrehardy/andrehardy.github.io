@@ -3,6 +3,7 @@
  * from magic-registry/dist into portfolio-site/magic-registry.
  * Never copies Hall, specimen leaves, walls, or windows.
  */
+import { spawnSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,3 +37,12 @@ if (!hall.includes('id="nave"') || hall.includes('body class="containment"')) {
   throw new Error('FAIL: Hall nave clobbered or missing after annex sync');
 }
 console.log('ok: nave still held');
+
+// M1 binary media — annex sync must not leave a ship that would blank the Hall.
+const assert = spawnSync(process.execPath, [join(root, 'scripts/assert-bestiary-media.mjs')], {
+  cwd: root,
+  stdio: 'inherit',
+});
+if (assert.status !== 0) {
+  throw new Error('FAIL: M1 assert-bestiary-media after annex sync');
+}
