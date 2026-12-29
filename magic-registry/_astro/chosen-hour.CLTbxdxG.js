@@ -1,1 +1,0 @@
-var e=0,t=null,n=null,r=new Set,i=()=>Date.now()+e,a=()=>t;function o(n){let i=n===null?0:n-Date.now();(i!==e||n!==t)&&(e=i,t=n,r.forEach(e=>e()))}function s(e){return r.add(e),()=>r.delete(e)}function c(e){return n=e,()=>{n===e&&(n=null),o(null)}}function l(){n?n():o(null)}export{s as a,c as i,i as n,l as o,a as r,o as t};
